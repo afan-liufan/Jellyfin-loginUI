@@ -1,0 +1,183 @@
+div#loginPage:not(.hide) {
+    background: #090a0f !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    overflow: hidden !important;
+    z-index: 100 !important;
+}
+
+div#loginPage.hide {
+    display: none !important;
+}
+
+div#loginPage:not(.hide)::before {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    top: 50%;
+    left: 50%;
+    margin-top: -300px;
+    margin-left: -300px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, rgba(200, 200, 200, 0.05) 40%, rgba(0, 0, 0, 0) 70%);
+    filter: blur(80px);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    animation: monoLiquid 14s ease-in-out infinite alternate;
+}
+
+@keyframes monoLiquid {
+    0% { transform: translate(-140px, -100px) scale(0.9); }
+    50% { transform: translate(120px, 80px) scale(1.1); }
+    100% { transform: translate(-80px, 140px) scale(1); }
+}
+
+#loginPage:not(.hide) .skinHeader {
+    display: none !important;
+}
+
+#loginPage:not(.hide) .readOnlyContent {
+    background: transparent !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    backdrop-filter: none !important;
+    width: auto !important;
+}
+
+#loginPage:not(.hide) form {
+    width: 100% !important;
+    min-width: 440px !important;
+    max-width: 480px !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    backdrop-filter: blur(40px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(40px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-radius: 24px !important;
+    padding: 85px 40px 40px 40px !important;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+    z-index: 10 !important;
+}
+
+#loginPage:not(.hide) form::before {
+    content: "";
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 110px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 250"><g stroke="%23333" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 45 245 L 45 185 Q 45 155 100 155 Q 155 155 155 185 L 155 245 Z" fill="%23e74c3c"/><circle cx="45" cy="40" r="23" fill="%23f39c12"/><circle cx="155" cy="40" r="23" fill="%23f39c12"/><ellipse cx="100" cy="105" rx="75" ry="65" fill="%23f39c12"/><ellipse cx="70" cy="95" rx="5" ry="7" fill="%23333" stroke="none"/><ellipse cx="130" cy="95" rx="5" ry="7" fill="%23333" stroke="none"/><ellipse cx="100" cy="105" rx="10" ry="6" fill="%23333" stroke="none"/><path d="M 88 122 Q 100 134 112 122" fill="none"/></g></svg>');
+    
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 20;
+}
+
+#loginPage:not(.hide) form:has(input[type="password"]:focus)::before {
+    top: -28px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 250"><g stroke="%23333" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M 45 245 L 45 185 Q 45 155 100 155 Q 155 155 155 185 L 155 245 Z" fill="%23e74c3c"/><circle cx="45" cy="40" r="23" fill="%23f39c12"/><circle cx="155" cy="40" r="23" fill="%23f39c12"/><ellipse cx="100" cy="105" rx="75" ry="65" fill="%23f39c12"/><ellipse cx="100" cy="105" rx="10" ry="6" fill="%23333" stroke="none"/><path d="M 92 125 Q 100 128 108 125" fill="none"/><path d="M 25 190 C 25 120, 65 65, 85 75 C 95 85, 85 130, 60 185 Z" fill="%23dc2626"/><path d="M 175 190 C 175 120, 135 65, 115 75 C 105 85, 115 130, 140 185 Z" fill="%23dc2626"/><ellipse cx="65" cy="92" rx="28" ry="24" fill="%23f39c12"/><ellipse cx="135" cy="92" rx="28" ry="24" fill="%23f39c12"/><path d="M 52 82 Q 62 88 56 96" fill="none" stroke-width="4"/><path d="M 148 82 Q 138 88 144 96" fill="none" stroke-width="4"/></g></svg>');
+}
+
+#loginPage:not(.hide) form:has(input:not([type="password"]):focus)::before {
+    transform: translateX(-50%) translateY(-3px);
+}
+
+
+#loginPage:not(.hide) h2 {
+    color: #f3f4f6 !important;
+    font-size: 1.4rem !important;
+    font-weight: 600 !important;
+    text-align: center !important;
+    letter-spacing: -0.02em !important;
+    margin-top: 0 !important;
+    margin-bottom: 24px !important;
+}
+
+#loginPage:not(.hide) .inputContainer {
+    margin-bottom: 18px !important;
+}
+
+#loginPage:not(.hide) .inputLabel {
+    color: rgba(255, 255, 255, 0.7) !important;
+    font-size: 0.85rem !important;
+    margin-bottom: 6px !important;
+}
+
+#loginPage:not(.hide) .emby-input {
+    height: 44px !important;
+    background: rgba(0, 0, 0, 0.3) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 10px !important;
+    color: #ffffff !important;
+    padding: 0 14px !important;
+    box-sizing: border-box !important;
+    transition: all 0.2s ease !important;
+}
+
+#loginPage:not(.hide) .emby-input:focus {
+    background: rgba(0, 0, 0, 0.5) !important;
+    border-color: rgba(255, 255, 255, 0.4) !important;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1) !important;
+    outline: none !important;
+}
+
+#loginPage:not(.hide) .raised.button-submit {
+    height: 44px !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    color: #000000 !important;
+    font-weight: 600 !important;
+    font-size: 0.95rem !important;
+    margin-top: 20px !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    box-shadow: 0 4px 20px rgba(255, 255, 255, 0.15) !important;
+}
+
+#loginPage:not(.hide) .raised.button-submit:hover {
+    background: #e5e7eb !important;
+    box-shadow: 0 6px 24px rgba(255, 255, 255, 0.25) !important;
+    transform: translateY(-1px) !important;
+}
+
+#loginPage:not(.hide) .raised:not(.button-submit) {
+    height: 40px !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 10px !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+    margin-top: 10px !important;
+    transition: all 0.2s ease !important;
+}
+
+#loginPage:not(.hide) .raised:not(.button-submit):hover {
+    background: rgba(255, 255, 255, 0.16) !important;
+    border-color: rgba(255, 255, 255, 0.25) !important;
+    color: #ffffff !important;
+}
+
+#loginPage:not(.hide) .checkboxContainer {
+    color: rgba(255, 255, 255, 0.7) !important;
+    margin-top: 14px !important;
+}
+
+#loginPage:not(.hide) .emby-checkbox:checked + span + .checkboxOutline {
+    background-color: #ffffff !important;
+    border-color: #ffffff !important;
+}
